@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">snaptag</string>
+    <string name="app_name">SnapTag</string>
+    <string name="channel_service_name">스크린샷 감지</string>
+    <string name="channel_tagging_name">태그 알림</string>
+    <string name="notification_service_title">스크린샷 감지 중</string>
+    <string name="notification_tagging_title">새 스크린샷</string>
 </resources>

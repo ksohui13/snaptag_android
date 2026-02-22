@@ -7,12 +7,19 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.khui13.snaptag.presentation.main.MainScreen
+import com.khui13.snaptag.presentation.settings.SettingsScreen
 import com.khui13.snaptag.presentation.tagging.TaggingScreen
 
 @Composable
 fun SnapTagNavHost(
-    navController: NavHostController
+    navController: NavHostController,
+    initialScreenshotUri: String? = null
 ) {
+    if (initialScreenshotUri != null) {
+        androidx.compose.runtime.LaunchedEffect(initialScreenshotUri) {
+            navController.navigate(SnapTagNavRoute.Tagging.createRoute(initialScreenshotUri))
+        }
+    }
     NavHost(
         navController = navController,
         startDestination = SnapTagNavRoute.Main.route
@@ -41,6 +48,9 @@ fun SnapTagNavHost(
                 navController = navController,
                 screenshotUri = uri
             )
+        }
+        composable(SnapTagNavRoute.Settings.route) {
+            SettingsScreen(navController = navController)
         }
     }
 }

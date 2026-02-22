@@ -16,6 +16,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,7 +53,12 @@ fun MainScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("SnapTag") }
+                title = { Text("SnapTag") },
+                actions = {
+                    IconButton(onClick = { navController.navigate(SnapTagNavRoute.Settings.route) }) {
+                        Icon(imageVector = Icons.Default.Settings, contentDescription = "설정")
+                    }
+                }
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
